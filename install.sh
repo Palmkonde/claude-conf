@@ -2,7 +2,9 @@
 # Restore this snapshot into $HOME. Existing files are backed up first.
 set -eu
 cd "$(dirname "$0")"
-command -v jq >/dev/null || { echo "jq is required" >&2; exit 1; }
+for c in jq git npx; do
+  command -v "$c" >/dev/null || { echo "$c is required" >&2; exit 1; }
+done
 
 backup="$HOME/.claude-setup-backup-$(date +%Y%m%d-%H%M%S)"
 for p in .agents/skills .agents/.skill-lock.json .claude/skills .claude/hooks .claude/settings.json .config/caveman/config.json; do
@@ -11,18 +13,18 @@ for p in .agents/skills .agents/.skill-lock.json .claude/skills .claude/hooks .c
   cp -R "$HOME/$p" "$backup/$p"
 done
 
-mkdir -p "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.claude/hooks" "$HOME/.config/caveman"
-cp -R agents/skills/. "$HOME/.agents/skills/"
-cp agents/.skill-lock.json "$HOME/.agents/"
+mkdir -p "$HOME/.claude/skills" "$HOME/.claude/hooks" "$HOME/.config/caveman"
 cp -R claude/skills/. "$HOME/.claude/skills/"
 cp claude/hooks/* "$HOME/.claude/hooks/"
 cp config/caveman/config.json "$HOME/.config/caveman/"
 
-for d in agents/skills/*; do
-  name=${d##*/}
-  link="$HOME/.claude/skills/$name"
-  [ -e "$link" ] || ln -sfn "../../.agents/skills/$name" "$link"
-done
+# Reinstall third-party skills from their source repos. The codex target makes the CLI keep them
+# in ~/.agents/skills (where caveman-start.sh reads them) and symlink them into ~/.claude/skills.
+jq -r '.skills | to_entries | group_by(.value.source)[] | "\(.[0].value.source) \(map(.key) | join(" "))"' agents/.skill-lock.json |
+  while read -r repo names; do
+    # $names is split on purpose: one argument per skill
+    npx -y skills add "$repo" -g -a claude-code codex -y --skill $names </dev/null || echo "WARN: skills from $repo not installed" >&2
+  done
 
 # Repo values win; keys only on this machine (such as permissions) stay.
 settings="$HOME/.claude/settings.json"

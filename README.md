@@ -8,20 +8,35 @@ My Claude Code setup: skills, plugins, status line, hook and settings.
 
 | Path | Content |
 |---|---|
-| `agents/skills/` | Skills from [mattpocock/skills](https://github.com/mattpocock/skills), [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) and [vercel-labs/skills](https://github.com/vercel-labs/skills) (`find-skills`) |
-| `agents/.skill-lock.json` | Source of each of those skills |
+| `agents/.skill-lock.json` | List of third-party skills and the repo each one came from |
 | `claude/skills/` | My own skills (`report-review`) |
 | `claude/hooks/` | `caveman-start.sh`, turns on caveman voice at session start |
 | `claude/settings.json` | Status line, hooks, plugins, model, theme (no `permissions`) |
 | `config/caveman/` | Default caveman mode |
 
-Plugins are not copied. `install.sh` installs them from their marketplaces, at the latest version:
+## Third-party skills and plugins
 
-- `ponytail` from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)
-- `pstack` from [cursor/plugins](https://github.com/cursor/plugins)
-- `academic-research-skills` from [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills)
+Neither is copied here. `install.sh` installs them from these repos, at the latest version.
 
-The skills in `agents/` are third-party work under their own licenses.
+| Repo | Kind | What |
+|---|---|---|
+| [mattpocock/skills](https://github.com/mattpocock/skills) | skills | engineering and writing skills |
+| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | skills | caveman voice and related skills |
+| [vercel-labs/skills](https://github.com/vercel-labs/skills) | skills | `find-skills` |
+| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | plugin | `ponytail` |
+| [cursor/plugins](https://github.com/cursor/plugins) | plugin | `pstack` |
+| [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) | plugin | `academic-research-skills` |
+
+The exact skill names are in `agents/.skill-lock.json`. To reinstall by hand:
+
+```sh
+# one skill repo (drop --skill to choose from a list)
+npx skills add mattpocock/skills -g -a claude-code codex --skill tdd research
+
+# one plugin
+claude plugin marketplace add DietrichGebert/ponytail
+claude plugin install ponytail@ponytail
+```
 
 ## Status line
 
@@ -47,7 +62,7 @@ git add -A && git commit -m "Update setup" && git push
 
 ## Restore on a new machine
 
-Needs `git`, `jq` and the `claude` CLI.
+Needs `git`, `jq`, `npx` (Node.js) and the `claude` CLI.
 
 ```sh
 gh repo clone claude-setup

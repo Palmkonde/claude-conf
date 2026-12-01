@@ -4,13 +4,13 @@ set -eu
 cd "$(dirname "$0")"
 
 # Fail before deleting anything if a source is missing.
-[ -d "$HOME/.agents/skills" ] && [ -f "$HOME/.claude/settings.json" ] || { echo "No Claude setup found in $HOME" >&2; exit 1; }
+[ -f "$HOME/.agents/.skill-lock.json" ] && [ -f "$HOME/.claude/settings.json" ] || { echo "No Claude setup found in $HOME" >&2; exit 1; }
 command -v jq >/dev/null || { echo "jq is required" >&2; exit 1; }
 
 rm -rf agents claude config
 mkdir -p agents claude/skills claude/hooks config/caveman
 
-cp -R "$HOME/.agents/skills" agents/skills
+# Third-party skills are not copied: the lock file records which repo each one came from.
 cp "$HOME/.agents/.skill-lock.json" agents/
 
 # Own skills are real directories. Symlinks point into ~/.agents; "synced" belongs to claude.ai.
