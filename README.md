@@ -13,6 +13,7 @@ My Claude Code setup: skills, plugins, status line, hook and settings.
 | `claude/hooks/` | `caveman-start.sh`, turns on caveman voice at session start |
 | `claude/settings.json` | Status line, hooks, plugins, model, theme (no `permissions`) |
 | `config/caveman/` | Default caveman mode |
+| `issues-tracker/` | GitHub Issues template for new repos, used instead of `/setup-matt-pocock-skills` |
 
 ## Third-party skills and plugins
 
@@ -37,6 +38,17 @@ npx skills add mattpocock/skills -g -a claude-code codex --skill tdd research
 claude plugin marketplace add DietrichGebert/ponytail
 claude plugin install ponytail@ponytail
 ```
+
+## Set up a repo for mattpocock/skills
+
+Use `issues-tracker/` instead of running `/setup-matt-pocock-skills` in each new repo. From this repo:
+
+```sh
+./issues-tracker/install.sh ~/path/to/repo            # copy files only
+./issues-tracker/install.sh ~/path/to/repo --github   # also create labels and set merge settings
+```
+
+Existing files are never overwritten. `--github` needs `gh` 2.94+. See [`issues-tracker/README.md`](issues-tracker/README.md) for what gets added.
 
 ## Status line
 

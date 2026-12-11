@@ -1,0 +1,41 @@
+name: Feature request
+description: Ask for something the project can't do yet. A maintainer discusses it with you and records a decision.
+title: "[Request] "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A good request says what should happen, not how to build it.
+
+        Phrase the title as a question, e.g. `[Request] Can a user export their data?`
+
+        What happens next: the request is triaged, then discussed until each open question has a decision, and closes with a **Decision** comment (Accepted, Declined or Deferred) that links what was recorded. Vocabulary: `GLOSSARY.md` in the repo root.
+  - type: textarea
+    id: journey
+    attributes:
+      label: User journey
+      description: The steps you expect, in order. Say what you expect to see at each step.
+      placeholder: |
+        1. The user opens their settings.
+        2. They click "Export".
+        3. A file downloads with all their data.
+    validations:
+      required: true
+  - type: textarea
+    id: missing
+    attributes:
+      label: What's missing today
+      description: What you tried, and why it falls short. "I couldn't find a way to do this" is a fine answer.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Starting suggestion
+      description: Optional. A sketch of how it could look. It is a starting point for the discussion, not a spec.
+  - type: textarea
+    id: open-points
+    attributes:
+      label: Open points
+      description: Optional. Questions you already know need answering.
